@@ -26,8 +26,41 @@ graphsData.forEach((graph: GraphData) => {
       );
     })
   }
-  <p><i>... and other anonymous authors</i></p>
+  <p>
+    <i>... and other anonymous authors</i>
+  </p>
 </ul>
+
+<details>
+  <summary>author for each graph</summary>
+
+  <ul class="graphcredits">
+    {graphsData.map((graph: GraphData) => {
+      return graph.authorSite === "" ? (
+        <li>
+          <b>
+            {graph.caption.length > 32
+              ? `${graph.caption.slice(0, 32)}...`
+              : graph.caption}
+            :
+          </b>{" "}
+          {graph.authorName === "" ? <i>unknown</i> : graph.authorName}
+        </li>
+      ) : (
+        <li>
+          <b>
+            {graph.caption.length > 32
+              ? `${graph.caption.slice(0, 32)}...`
+              : graph.caption}
+            :
+          </b>{" "}
+          <a href={graph.authorSite}>{graph.authorName}</a>
+        </li>
+      );
+    })}
+  </ul>
+</details>
+<br />
 
 <style>
   a {
