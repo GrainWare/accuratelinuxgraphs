@@ -84,7 +84,7 @@ const graphs = graphsData.map((graph: any) => {
         // stop music
         const audioEl = document.getElementById("enlarge_audio");
         if (audioEl) {
-          audioEl.remove()
+          audioEl.remove();
         }
       };
 
@@ -183,6 +183,8 @@ const graphs = graphsData.map((graph: any) => {
             id={graph.filename}
             data-eltype="graphgraph"
             onclick={`toggleEnlarge("${graph.filename}")`}
+            loading="lazy"
+            
           />
         )}
         <p class="graph-caption">{graph.caption}</p>

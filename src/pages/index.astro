@@ -100,6 +100,7 @@ import Layout from "../layouts/Layout.astro";
         const img = document.createElement("img");
         img.src = "https://files.electron271.gay/pub/88x31/" + element;
         img.classList.add("badge");
+        img.loading = "lazy";
         img.onclick = function () {
           this.style.animation = "accurotate 30s infinite linear";
         };
@@ -112,7 +113,7 @@ import Layout from "../layouts/Layout.astro";
 <script is:inline>
   function clearSelections() {
     const selectedOptions = document.querySelectorAll(
-      "input[name=accuracy]:checked"
+      "input[name=accuracy]:checked",
     );
     selectedOptions.forEach((option) => {
       option.checked = false;
@@ -169,7 +170,7 @@ import Layout from "../layouts/Layout.astro";
     const walker = document.createTreeWalker(
       document.body,
       NodeFilter.SHOW_TEXT,
-      null
+      null,
     );
     const textNodes = [];
     let node;
@@ -218,7 +219,7 @@ import Layout from "../layouts/Layout.astro";
 
     songElement.setAttribute(
       "src",
-      "/assets/audio/accuracycore-audiowarning.mp3"
+      "/assets/audio/accuracycore-audiowarning.mp3",
     );
     songElement.setAttribute("type", "audio/mpeg");
 
