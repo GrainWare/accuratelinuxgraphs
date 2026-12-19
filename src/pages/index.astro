@@ -101,6 +101,8 @@ import Layout from "../layouts/Layout.astro";
         img.src = "https://files.electron271.gay/pub/88x31/" + element;
         img.classList.add("badge");
         img.loading = "lazy";
+        img.height = "31";
+        img.width = "88";
         img.onclick = function () {
           this.style.animation = "accurotate 30s infinite linear";
         };
